@@ -15,13 +15,13 @@
 
 ```mermaid
 flowchart TB
-    A(["提交任务 · sumbit_task"]) --> B["任务进入有界队列"]
-    A -.-> D["缓存模式下按需扩容"]
-    A --> F["返回 Result 句柄"]
-    B --> C["工作线程取出任务并执行"]
+    A(["sumbit_task<br/>提交任务"]) --> B["有界任务队列"]
+    A -.-> D["缓存模式<br/>按需扩容"]
+    A --> F["Result<br/>返回结果句柄"]
+    B --> C["工作线程<br/>取出并执行任务"]
     D -.-> C
-    F --> R["调用 get 等待结果"]
-    C -->|"写入并通知"| E["共享状态 · SharedState"]
+    F --> R["调用 get<br/>等待结果"]
+    C -->|"写入并通知"| E["SharedState<br/>共享状态"]
     R -->|"就绪后读取"| E
     class A,F,R ingress
     class B,E core
