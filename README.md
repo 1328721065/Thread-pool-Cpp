@@ -14,15 +14,16 @@
 ## 任务和结果走不同的路径
 
 ```mermaid
-flowchart LR
-    A(["提交任务<br/>sumbit_task"]) --> B["任务队列"]
-    B -->|"取出"| C["工作线程<br/>threadFunc"]
-    A -.-> D["缓存模式<br/>按需扩容"]
+flowchart TB
+    A(["提交任务 · sumbit_task"]) --> B["任务进入有界队列"]
+    A -.-> D["缓存模式下按需扩容"]
+    A --> F["返回 Result 句柄"]
+    B --> C["工作线程取出任务并执行"]
     D -.-> C
-    C -->|"写入"| E["共享状态<br/>SharedState"]
-    A -->|"返回"| F["Result 句柄"]
-    F -->|"get 等待"| E
-    class A,F ingress
+    F --> R["调用 get 等待结果"]
+    C -->|"写入并通知"| E["共享状态 · SharedState"]
+    R -->|"就绪后读取"| E
+    class A,F,R ingress
     class B,E core
     class C aux
     class D store
